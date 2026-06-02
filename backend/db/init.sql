@@ -33,19 +33,19 @@ CREATE INDEX IF NOT EXISTS idx_records_tenant ON records(tenant_id);
 -- ── Seed ─────────────────────────────────────────────────────
 
 INSERT INTO tenants (id, slug, name) VALUES
-  ('11111111-1111-1111-1111-111111111111', 'acme',   'ACME Corporation'),
-  ('22222222-2222-2222-2222-222222222222', 'globex', 'Globex Inc')
+  ('a3f5b2c1-4e7d-4f9a-b8e2-1c6d3f7a9b0e', 'acme',   'ACME Corporation'),
+  ('c7e2d4f1-8b3a-4c6e-9f0d-2a5e7b1c3d8f', 'globex', 'Globex Inc')
 ON CONFLICT DO NOTHING;
 
 -- Usuarios creados por src/seed.ts (hashes bcrypt en runtime)
 
 INSERT INTO records (tenant_id, name, description) VALUES
-  ('11111111-1111-1111-1111-111111111111', 'Contrato Alpha',    'Contrato marco con proveedor principal'),
-  ('11111111-1111-1111-1111-111111111111', 'Proyecto Beta',     'Desarrollo de plataforma interna'),
-  ('11111111-1111-1111-1111-111111111111', 'Factura #001',      'Pago servicios de hosting Q1'),
-  ('11111111-1111-1111-1111-111111111111', 'Reunión Directiva', 'Acta reunión enero 2025'),
-  ('11111111-1111-1111-1111-111111111111', 'Soporte Técnico',   'Incidente crítico servidor producción'),
-  ('22222222-2222-2222-2222-222222222222', 'Plan de Expansión', 'Estrategia mercado LATAM 2025'),
-  ('22222222-2222-2222-2222-222222222222', 'Presupuesto Q2',    'Aprobación de gastos Q2'),
-  ('22222222-2222-2222-2222-222222222222', 'Convenio Globex',   'Acuerdo con socio estratégico')
+  ('a3f5b2c1-4e7d-4f9a-b8e2-1c6d3f7a9b0e', 'Contrato Alpha',    'Contrato marco con proveedor principal'),
+  ('a3f5b2c1-4e7d-4f9a-b8e2-1c6d3f7a9b0e', 'Proyecto Beta',     'Desarrollo de plataforma interna'),
+  ('a3f5b2c1-4e7d-4f9a-b8e2-1c6d3f7a9b0e', 'Factura #001',      'Pago servicios de hosting Q1'),
+  ('a3f5b2c1-4e7d-4f9a-b8e2-1c6d3f7a9b0e', 'Reunión Directiva', 'Acta reunión enero 2025'),
+  ('a3f5b2c1-4e7d-4f9a-b8e2-1c6d3f7a9b0e', 'Soporte Técnico',   'Incidente crítico servidor producción'),
+  ('c7e2d4f1-8b3a-4c6e-9f0d-2a5e7b1c3d8f', 'Plan de Expansión', 'Estrategia mercado LATAM 2025'),
+  ('c7e2d4f1-8b3a-4c6e-9f0d-2a5e7b1c3d8f', 'Presupuesto Q2',    'Aprobación de gastos Q2'),
+  ('c7e2d4f1-8b3a-4c6e-9f0d-2a5e7b1c3d8f', 'Convenio Globex',   'Acuerdo con socio estratégico')
 ON CONFLICT DO NOTHING;
