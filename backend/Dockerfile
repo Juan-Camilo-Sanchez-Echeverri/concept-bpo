@@ -5,8 +5,8 @@ WORKDIR /app
 
 RUN corepack enable pnpm
 
-COPY package.json ./
-RUN pnpm install
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY tsconfig.json ./
 COPY src ./src
