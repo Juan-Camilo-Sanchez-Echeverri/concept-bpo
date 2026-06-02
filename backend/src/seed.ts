@@ -3,9 +3,7 @@ import { hash } from 'bcryptjs';
 import { pool } from '@config/db.config';
 
 const seed = async (): Promise<void> => {
-  const { rows } = await pool.query<{ one: number }>(
-    'SELECT 1 AS one FROM users LIMIT 1',
-  );
+  const { rows } = await pool.query<{ one: number }>('SELECT 1 AS one FROM users LIMIT 1');
 
   if (rows.length > 0) {
     console.log('Seed omitido: ya existen usuarios.');

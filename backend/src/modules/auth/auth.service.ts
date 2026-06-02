@@ -18,11 +18,7 @@ interface UserRow {
 }
 
 class AuthService {
-  async login(
-    tenantId: string,
-    email: string,
-    password: string,
-  ): Promise<LoginResult> {
+  async login(tenantId: string, email: string, password: string): Promise<LoginResult> {
     const result = await pool.query<UserRow>(
       'SELECT id, tenant_id, email, role, password_hash FROM users WHERE tenant_id = $1 AND email = $2',
       [tenantId, email],

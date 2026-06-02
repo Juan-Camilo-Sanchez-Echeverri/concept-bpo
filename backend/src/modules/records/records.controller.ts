@@ -8,11 +8,7 @@ class RecordsController {
     const offset = Math.max(Number(req.query['offset']) || 0, 0);
 
     try {
-      const result = await recordsService.findAllByTenant(
-        req.tenant!.id,
-        limit,
-        offset,
-      );
+      const result = await recordsService.findAllByTenant(req.tenant!.id, limit, offset);
       res.json(result);
     } catch {
       res.status(500).json({ error: 'Error interno del servidor.' });
@@ -28,11 +24,7 @@ class RecordsController {
     }
 
     try {
-      const record = await recordsService.create(
-        req.tenant!.id,
-        name.trim(),
-        description ?? '',
-      );
+      const record = await recordsService.create(req.tenant!.id, name.trim(), description ?? '');
       res.status(201).json(record);
     } catch {
       res.status(500).json({ error: 'Error interno del servidor.' });

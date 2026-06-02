@@ -29,9 +29,7 @@ export const checkAuth = (roles?: UserRole[]) => {
       }
 
       if (roles && !roles.includes(payload.role)) {
-        res
-          .status(403)
-          .json({ error: 'Permisos insuficientes para esta operación.' });
+        res.status(403).json({ error: 'Permisos insuficientes para esta operación.' });
         return;
       }
 
