@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Colores de marca — Concept BPO */
+  --color-brand: #1d4ed8;
+  --color-brand-light: #3b82f6;
+  --color-brand-pale: #eff6ff;
+  --color-brand-accent: #1e40af;
+  --color-brand-dark: #1e293b;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f4f5f7;
+    color: #18181b;
+  }
+}
+
+/* Tarjeta base reutilizable */
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 6px 16px rgba(0, 0, 0, 0.04);
+}
