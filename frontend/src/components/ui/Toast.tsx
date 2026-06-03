@@ -38,7 +38,7 @@ export const Toast: FC<ToastProps> = ({
     <div
       role="alert"
       className={clsx(
-        'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl px-5 py-3',
+        'fixed top-6 right-6 z-50 rounded-xl px-5 py-3',
         'text-sm font-medium text-white shadow-lg',
         TYPE_CLASS[type],
       )}
