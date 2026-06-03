@@ -123,3 +123,41 @@ dentro del JWT firmado no coincide con ese header.
 | `pnpm build` | Compila TypeScript a `dist/`                   |
 | `pnpm start` | Ejecuta el build compilado                     |
 | `pnpm seed`  | Inserta usuarios de prueba en la base de datos |
+
+## Frontend
+
+**Stack:** React · Vite · TypeScript · Tailwind CSS 4 · Redux Toolkit · TanStack Query · React Router · Axios
+
+> El frontend y el backend son **proyectos independientes**: no comparten red de Docker. El navegador llama al backend directamente mediante `VITE_API_URL`.
+
+### Levantar con Docker
+
+**Requisitos:** Docker Desktop corriendo · backend ya levantado · puerto `3000` libre.
+
+```bash
+cd concept/frontend
+cp .env.example .env
+docker compose up --build
+```
+
+- **App:** http://localhost:3000
+
+`VITE_API_URL` se inyecta como build arg en la imagen (Nginx sirve los estáticos).
+
+### Levantar en local (sin Docker)
+
+**Requisitos:** Node.js 20+ · pnpm · backend corriendo en `http://localhost:4000`.
+
+```bash
+cd frontend
+cp .env.example .env
+pnpm install
+pnpm dev                # http://localhost:5173
+```
+
+### Variables de entorno (`frontend/.env`)
+
+| Variable       | Descripción                          | Ejemplo                        |
+| -------------- | ------------------------------------ | ------------------------------ |
+| `APP_PORT`     | Puerto expuesto del contenedor Nginx | `3000`                         |
+| `VITE_API_URL` | URL base del backend (build-time)    | `http://localhost:4000/api/v1` |
